@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "author": "Drainage team",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "us",
+      "top": -170,
+      "left": -20,
+      "attrs": {
+        "distance": "90"
+      }
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "gas",
+      "top": -20,
+      "left": -240,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "ph",
+      "top": 130,
+      "left": -220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "flow",
+      "top": 250,
+      "left": -220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "fault",
+      "top": 260,
+      "left": -40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "bypass",
+      "top": 330,
+      "left": 190,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "pump",
+      "top": 0,
+      "left": 240,
+      "attrs": {
+        "color": "blue",
+        "label": "PUMP (PWM)"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "alarm",
+      "top": 90,
+      "left": 240,
+      "attrs": {
+        "color": "red",
+        "label": "ALERT"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "man",
+      "top": 180,
+      "left": 240,
+      "attrs": {
+        "color": "green",
+        "label": "MANUAL PUMP"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 30,
+      "left": 160,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 120,
+      "left": 160,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 210,
+      "left": 160,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "us:VCC",
+      "esp:5V",
+      "green",
+      []
+    ],
+    [
+      "us:GND",
+      "esp:GND.1",
+      "green",
+      []
+    ],
+    [
+      "us:TRIG",
+      "esp:13",
+      "green",
+      []
+    ],
+    [
+      "us:ECHO",
+      "esp:14",
+      "green",
+      []
+    ],
+    [
+      "gas:VCC",
+      "esp:5V",
+      "green",
+      []
+    ],
+    [
+      "gas:GND",
+      "esp:GND.1",
+      "green",
+      []
+    ],
+    [
+      "gas:AOUT",
+      "esp:34",
+      "green",
+      []
+    ],
+    [
+      "ph:VCC",
+      "esp:3V3",
+      "green",
+      []
+    ],
+    [
+      "ph:GND",
+      "esp:GND.1",
+      "green",
+      []
+    ],
+    [
+      "ph:SIG",
+      "esp:35",
+      "green",
+      []
+    ],
+    [
+      "flow:VCC",
+      "esp:3V3",
+      "green",
+      []
+    ],
+    [
+      "flow:GND",
+      "esp:GND.1",
+      "green",
+      []
+    ],
+    [
+      "flow:SIG",
+      "esp:32",
+      "green",
+      []
+    ],
+    [
+      "esp:25",
+      "esp:27",
+      "green",
+      []
+    ],
+    [
+      "fault:2",
+      "esp:26",
+      "green",
+      []
+    ],
+    [
+      "fault:3",
+      "esp:GND.2",
+      "green",
+      []
+    ],
+    [
+      "esp:18",
+      "r1:1",
+      "green",
+      []
+    ],
+    [
+      "r1:2",
+      "pump:A",
+      "green",
+      []
+    ],
+    [
+      "pump:C",
+      "esp:GND.2",
+      "green",
+      []
+    ],
+    [
+      "esp:19",
+      "r2:1",
+      "green",
+      []
+    ],
+    [
+      "r2:2",
+      "alarm:A",
+      "green",
+      []
+    ],
+    [
+      "alarm:C",
+      "esp:GND.2",
+      "green",
+      []
+    ],
+    [
+      "esp:3V3",
+      "bypass:3",
+      "green",
+      []
+    ],
+    [
+      "bypass:2",
+      "r3:1",
+      "green",
+      []
+    ],
+    [
+      "r3:2",
+      "man:A",
+      "green",
+      []
+    ],
+    [
+      "man:C",
+      "esp:GND.2",
+      "green",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
