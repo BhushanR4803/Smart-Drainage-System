@@ -2,7 +2,7 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 
-String API_KEY = "TFLQNAU5ZW7M9IUI";   // ThingSpeak Write API Key
+String API_KEY = "Paste Your Key";   // ThingSpeak Write API Key
 
 // Pins
 const int TRIG = 13, ECHO = 14, GAS = 34, PH = 35, FLOW_POT = 32;
